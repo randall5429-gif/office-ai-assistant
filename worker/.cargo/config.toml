@@ -1,0 +1,10 @@
+# Link the C runtime statically so the release .exe runs on the AI PC without
+# installing the Visual C++ Redistributable (see DECISIONS.md D-013).
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[target.aarch64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[target.i686-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
